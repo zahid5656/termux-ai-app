@@ -13,9 +13,10 @@ import android.view.ViewParent;
 import android.view.WindowManager;
 import android.widget.PopupWindow;
 
-import com.termux.view.R;
+import androidx.core.widget.PopupWindowCompat;
+
+import com.termux.ai.R;
 import com.termux.view.TerminalView;
-import com.termux.view.support.PopupWindowCompatGingerbread;
 
 @SuppressLint("ViewConstructor")
 public class TextSelectionHandleView extends View {
@@ -80,7 +81,7 @@ public class TextSelectionHandleView extends View {
             mHandle.setEnterTransition(null);
             mHandle.setExitTransition(null);
         } else {
-            PopupWindowCompatGingerbread.setWindowLayoutType(mHandle, WindowManager.LayoutParams.TYPE_APPLICATION_SUB_PANEL);
+            PopupWindowCompat.setWindowLayoutType(mHandle, WindowManager.LayoutParams.TYPE_APPLICATION_SUB_PANEL);
         }
         mHandle.setContentView(this);
     }
