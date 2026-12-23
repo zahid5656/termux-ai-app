@@ -30,16 +30,4 @@ jobs:
         echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
 
     - name: Test compilation
-      run: |
-        # Try to compile Java sources without full APK build
-        ./gradlew compileDebugJavaWithJavac --continue || echo "Compilation issues found"
-        
-    - name: Report issues
-      run: |
-        echo "## 🔍 Quick Build Test Results" >> $GITHUB_STEP_SUMMARY
-        
-        if ./gradlew compileDebugJavaWithJavac --dry-run; then
-          echo "✅ Java compilation looks good" >> $GITHUB_STEP_SUMMARY
-        else
-          echo "⚠️ Java compilation issues detected" >> $GITHUB_STEP_SUMMARY
-        fi
+      run: ./gradlew compileDebugJavaWithJavac --stacktrace
